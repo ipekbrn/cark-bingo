@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mezunlar Buluşuyor – Hediye Çekilişi</title>
+<meta name="claude:search" content="Canlı etkinlikler için sanal hediye çekiliş sayfası. Bingo topuyla kazanan çeker, dönen çarkla hediye belirler; konfeti ve ses efektleri vardır. Katılımcı ve hediye listesi girilir, kazananlar listelenir. Koyu mor, altın ve pembe renklerde, çekiliş, tombala ve çarkıfelek benzeri görünür.">
+<style>#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#000c;color:#fff;padding:12px 22px;border-radius:12px;z-index:99;display:none}</style>
+<style>
+:root{--bg:#150a2b;--card:#241446;--gold:#ffd166;--pink:#ff4d8d;--teal:#2ee6c5;--text:#f5f0ff;--mut:#a99bd0}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--text);background:radial-gradient(1200px 700px at 20% -10%,#4b2390 0,transparent 60%),radial-gradient(900px 600px at 100% 100%,#8a1f64 0,transparent 55%),var(--bg);min-height:100vh}
+header{display:flex;align-items:center;gap:16px;padding:14px 24px;flex-wrap:wrap}
+h1{margin:0;font-size:clamp(22px,3vw,38px);letter-spacing:.5px;background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;color:transparent;cursor:pointer}
+nav{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 18px;color:var(--text);background:#3a2370;transition:.15s}
+button:hover{filter:brightness(1.2);transform:translateY(-1px)}
+nav button.on{background:linear-gradient(90deg,var(--pink),#ff8a4d);font-weight:700}
+.big{font-size:22px;font-weight:800;padding:16px 38px;background:linear-gradient(90deg,var(--gold),#ff9f43);color:#2a1100;border-radius:16px;box-shadow:0 8px 30px #ffb84a55}
+.big:disabled{opacity:.4;cursor:not-allowed}
+main{display:grid;grid-template-columns:1fr 340px;gap:20px;padding:0 24px 24px}
+@media(max-width:1000px){main{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid #ffffff14;border-radius:20px;padding:20px}
+.tab{display:none}.tab.on{display:block}
+.stage{text-align:center}
+.next{font-size:18px;color:var(--mut);margin:0 0 14px}
+.next b{color:var(--gold);font-size:24px}
+#board{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:22px;text-align:center}
+#board div{padding:8px 0;border-radius:8px;background:#ffffff0d;font-weight:600;font-size:14px;color:#cfc3f3}
+#board div.w{background:linear-gradient(135deg,var(--pink),#ff8a4d);color:#fff;transform:scale(1.08);box-shadow:0 0 12px #ff4d8d99}
+#wheelWrap{position:relative;width:min(70vh,560px,100%);margin:0 auto 18px;aspect-ratio:1}
+#wheel{width:100%;height:100%}
+#pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:44px solid var(--gold);filter:drop-shadow(0 4px 6px #0008);z-index:2}
+aside h3{margin:0 0 10px;color:var(--gold)}
+.stats{display:flex;gap:10px;margin-bottom:14px}
+.stats div{flex:1;background:#ffffff0d;border-radius:12px;padding:10px;text-align:center;font-size:13px;color:var(--mut)}
+.stats b{display:block;font-size:24px;color:var(--text)}
+#wl{list-style:none;margin:0;padding:0;max-height:52vh;overflow:auto}
+#wl li{padding:10px 12px;margin-bottom:8px;background:#ffffff0d;border-radius:12px;border-left:4px solid var(--teal)}
+#wl li small{display:block;color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.row button{padding:8px 12px;font-size:13px}
+textarea,input[type=text],input[type=number]{width:100%;background:#150a2b;color:var(--text);border:1px solid #ffffff22;border-radius:10px;padding:10px;font:inherit}
+textarea{height:260px;resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+label{display:block;margin:10px 0 6px;color:var(--mut);font-size:14px}
+/* overlay */
+#ov{position:fixed;inset:0;background:radial-gradient(circle at center,#3b1a7a,#0c0418 75%);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:50;text-align:center;padding:20px}
+#ov.on{display:flex}
+#ovGift{font-size:clamp(22px,3.2vw,40px);color:var(--gold);margin-bottom:20px;font-weight:700}
+#ball{width:min(46vh,380px);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:min(22vh,190px);font-weight:900;color:#2a1100;background:radial-gradient(circle at 32% 28%,#fff 0,#ffe69a 25%,#ffb02e 70%,#c76a00 100%);box-shadow:0 0 80px #ffb84a88,inset -12px -16px 30px #0004}
+#ball.spin{animation:shake .12s infinite}
+@keyframes shake{0%{transform:translate(0,0)}25%{transform:translate(4px,-3px)}50%{transform:translate(-4px,3px)}75%{transform:translate(3px,4px)}}
+#ovName{font-size:clamp(28px,5vw,68px);font-weight:800;margin:22px 0 6px;min-height:1.2em}
+#ovBtns{display:none;gap:14px;margin-top:20px}
+#ovBtns.on{display:flex}
+#cf{position:fixed;inset:0;pointer-events:none;z-index:60}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title" title="Başlığı değiştirmek için tıklayın">🎉 Mezunlar Buluşuyor – Hediye Çekilişi</h1>
+  <nav>
+    <button data-t="bingo" class="on">🎱 Bingo</button>
+    <button data-t="cark">🎡 Hediye Çarkı</button>
+    <button data-t="ayar">⚙️ Ayarlar</button>
+    <button id="fs">⛶ Tam ekran</button>
+  </nav>
+</header>
+
+<main>
+  <section>
+    <div id="t-bingo" class="tab on panel stage">
+      <p class="next">Sıradaki hediye: <b id="nextGift">—</b></p>
+      <button class="big" id="drawBtn">🎱 KAZANANI ÇEK (Boşluk)</button>
+      <div id="board"></div>
+    </div>
+
+    <div id="t-cark" class="tab panel stage">
+      <p class="next">Çarkı çevir → hediye belirlensin → kazananı bingo topuyla çek</p>
+      <div id="wheelWrap"><div id="pointer"></div><canvas id="wheel" width="800" height="800"></canvas></div>
+      <button class="big" id="spinBtn">🎡 ÇARKI ÇEVİR</button>
+    </div>
+
+    <div id="t-ayar" class="tab panel">
+      <div class="grid2">
+        <div>
+          <label>Katılımcılar (her satıra bir isim). Boş bırakırsanız numara kullanılır.</label>
+          <textarea id="peopleTxt" placeholder="Ayşe Yılmaz&#10;Mehmet Demir&#10;..."></textarea>
+          <label>Katılımcı sayısı (isim girmediyseniz numara 1’den bu sayıya kadar üretilir)</label>
+          <input type="number" id="countInp" min="2" max="2000" value="150">
+        </div>
+        <div>
+          <label>Hediyeler (her satıra bir hediye; aynıdan çok varsa sonuna “x3” yazın)</label>
+          <textarea id="giftsTxt"></textarea>
+          <label><input type="checkbox" id="soundChk" checked> Ses efektleri açık</label>
+        </div>
+      </div>
+      <div class="row"><button class="big" id="applyBtn" style="font-size:16px;padding:12px 26px">Kaydet ve sıfırla</button>
+      <span style="color:var(--mut);align-self:center;font-size:13px">Dikkat: tüm çekiliş sonuçları sıfırlanır.</span></div>
+    </div>
+  </section>
+
+  <aside class="panel">
+    <h3>🏆 Kazananlar</h3>
+    <div class="stats"><div><b id="sLeft">0</b>havuzda kişi</div><div><b id="sGift">0</b>kalan hediye</div></div>
+    <ul id="wl"></ul>
+    <div class="row">
+      <button id="undoBtn">↶ Son çekilişi geri al</button>
+      <button id="csvBtn">📋 Listeyi kopyala</button>
+    </div>
+  </aside>
+</main>
+
+<div id="ov">
+  <div id="ovGift"></div>
+  <div id="ball">?</div>
+  <div id="ovName"></div>
+  <div id="ovBtns">
+    <button class="big" id="okBtn" style="font-size:18px">✔ Kaydet</button>
+    <button id="skipBtn">↻ Salonda yok, yeniden çek</button>
+  </div>
+  <button id="closeBtn" style="position:absolute;top:16px;right:20px">✕ İptal</button>
+</div>
+<canvas id="cf"></canvas>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const rnd=n=>{const a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;let x;do{crypto.getRandomValues(a);x=a[0]}while(x>=lim);return x%n};
+const DEF_GIFTS=["Kahve Makinesi","Bluetooth Kulaklık","Kitap Seti","Hediye Çeki 500 TL","Termos Bardak","Powerbank","Yemek Kuponu","Fotoğraf Albümü","Masa Lambası","Sürpriz Paket x3"];
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3000)}
+let stored=null;try{stored=JSON.parse(localStorage.getItem('cekilis')||'null')}catch(e){}
+let S=stored||{title:'🎉 Mezunlar Buluşuyor – Hediye Çekilişi',peopleTxt:'',count:150,giftsTxt:DEF_GIFTS.join('\n'),sound:true,winners:[],queue:null};
+
+function parsePeople(){
+  const lines=S.peopleTxt.split('\n').map(s=>s.trim()).filter(Boolean);
+  if(lines.length) return lines.map((n,i)=>({no:i+1,name:n}));
+  return Array.from({length:S.count},(_,i)=>({no:i+1,name:''}));
+}
+function parseGifts(){
+  const out=[];
+  S.giftsTxt.split('\n').map(s=>s.trim()).filter(Boolean).forEach(l=>{
+    const m=l.match(/^(.*?)\s*x(\d+)$/i);
+    if(m&&m[1]){for(let i=0;i<+m[2];i++)out.push(m[1])}else out.push(l);
+  });
+  return out;
+}
+let people=parsePeople();
+if(!S.queue) S.queue=parseGifts();
+const save=()=>{try{localStorage.setItem('cekilis',JSON.stringify(S))}catch(e){}};
+const label=p=>p.name||('No '+p.no);
+
+/* ---- sound ---- */
+let AC;
+function beep(f=600,d=.05,v=.06,type='square'){
+  if(!S.sound)return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+  const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=f;g.gain.value=v;
+  o.connect(g);g.connect(AC.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);o.stop(AC.currentTime+d)}catch(e){}
+}
+function fanfare(){[523,659,784,1047,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.25,.12,'triangle'),i*140))}
+
+/* ---- confetti ---- */
+const cf=$('#cf'),cx=cf.getContext('2d');let parts=[],raf;
+function confetti(){
+  cf.width=innerWidth;cf.height=innerHeight;
+  const cols=['#ffd166','#ff4d8d','#2ee6c5','#8ab4ff','#fff'];
+  for(let i=0;i<260;i++)parts.push({x:innerWidth/2,y:innerHeight/2.2,vx:(Math.random()-.5)*22,vy:-Math.random()*20-4,s:6+Math.random()*8,c:cols[rnd(cols.length)],r:Math.random()*6,vr:(Math.random()-.5)*.4,l:180+Math.random()*80});
+  cancelAnimationFrame(raf);
+  (function loop(){
+    cx.clearRect(0,0,cf.width,cf.height);
+    parts=parts.filter(p=>p.l>0);
+    parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.vx*=.99;p.r+=p.vr;p.l--;
+      cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.l/40);cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6);cx.restore()});
+    if(parts.length)raf=requestAnimationFrame(loop);else cx.clearRect(0,0,cf.width,cf.height);
+  })();
+}
+
+/* ---- rendering ---- */
+function winnerNos(){return new Set(S.winners.map(w=>w.no))}
+function render(){
+  $('#title').textContent=S.title;document.title=S.title;
+  const wn=winnerNos();
+  $('#board').innerHTML=people.map(p=>`<div class="${wn.has(p.no)?'w':''}" title="${p.name?p.name.replace(/"/g,''):''}">${p.no}</div>`).join('');
+  $('#nextGift').textContent=S.queue[0]||'Sürpriz Hediye';
+  $('#sLeft').textContent=people.length-wn.size;
+  $('#sGift').textContent=S.queue.length;
+  $('#wl').innerHTML=S.winners.slice().reverse().map(w=>`<li><b>${w.name||'No '+w.no}</b> <small>No ${w.no} · 🎁 ${w.gift}</small></li>`).join('')||'<li style="color:var(--mut)">Henüz çekiliş yapılmadı.</li>';
+  drawWheel();save();
+}
+
+/* ---- tabs ---- */
+document.querySelectorAll('nav [data-t]').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav [data-t]').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.id==='t-'+b.dataset.t));
+  if(b.dataset.t==='cark')drawWheel();
+});
+$('#fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+$('#title').onclick=()=>{$('#title').contentEditable='true';$('#title').focus()};
+$('#title').onblur=()=>{$('#title').contentEditable='false';S.title=$('#title').textContent.trim()||S.title;render()};
+$('#title').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('#title').blur()}};
+
+/* ---- reveal / draw ---- */
+let cur=null;
+function startReveal(giftName,giftIdx){
+  cur={gift:giftName,idx:giftIdx,skipped:new Set(),busy:false};
+  $('#ov').classList.add('on');
+  runDraw();
+}
+function runDraw(){
+  const wn=winnerNos();
+  const pool=people.filter(p=>!wn.has(p.no)&&!cur.skipped.has(p.no));
+  if(!pool.length){toast('Havuzda çekilecek kişi kalmadı!');closeOv();return}
+  const win=pool[rnd(pool.length)];cur.win=win;
+  $('#ovGift').textContent='🎁 '+cur.gift;
+  $('#ovName').textContent='';$('#ovBtns').classList.remove('on');
+  const ball=$('#ball');ball.classList.add('spin');
+  const steps=34;let i=0;
+  (function tick(){
+    if(!$('#ov').classList.contains('on'))return;
+    const p=i<steps?pool[rnd(pool.length)]:win;
+    ball.textContent=p.no;
+    $('#ovName').textContent=i<steps?label(p):'';
+    beep(300+(i%8)*60,.04,.04);
+    if(i>=steps){
+      ball.classList.remove('spin');$('#ovName').textContent=p.name||'';
+      $('#ovName').textContent=label(win);
+      fanfare();confetti();$('#ovBtns').classList.add('on');return;
+    }
+    const delay=45+Math.pow(i/steps,3)*480;i++;setTimeout(tick,delay);
+  })();
+}
+function closeOv(){$('#ov').classList.remove('on');cur=null}
+$('#okBtn').onclick=()=>{
+  if(!cur)return;
+  S.winners.push({no:cur.win.no,name:cur.win.name,gift:cur.gift,t:new Date().toLocaleTimeString('tr-TR')});
+  S.queue.splice(cur.idx,1);
+  closeOv();render();
+};
+$('#skipBtn').onclick=()=>{cur.skipped.add(cur.win.no);runDraw()};
+$('#closeBtn').onclick=closeOv;
+$('#drawBtn').onclick=()=>startReveal(S.queue[0]||'Sürpriz Hediye',S.queue.length?0:-1);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&cur)closeOv();
+  if(e.code==='Space'&&!cur&&!/TEXTAREA|INPUT/.test(document.activeElement.tagName)&&$('#t-bingo').classList.contains('on')){e.preventDefault();$('#drawBtn').click()}
+});
+
+/* ---- wheel ---- */
+const wc=$('#wheel'),wx=wc.getContext('2d');let rot=0,spinning=false;
+const COLS=['#ff4d8d','#ffd166','#2ee6c5','#8ab4ff','#ff8a4d','#b388ff'];
+function drawWheel(){
+  const n=S.queue.length,W=800,R=W/2-8;wx.clearRect(0,0,W,W);
+  if(!n){wx.fillStyle='#fff';wx.font='bold 40px Segoe UI';wx.textAlign='center';wx.fillText('Hediye kalmadı',W/2,W/2);return}
+  const a=2*Math.PI/n;
+  S.queue.forEach((g,i)=>{
+    const s=rot+i*a;
+    wx.beginPath();wx.moveTo(W/2,W/2);wx.arc(W/2,W/2,R,s,s+a);wx.closePath();
+    wx.fillStyle=COLS[i%COLS.length];if(n%COLS.length===1&&i===n-1)wx.fillStyle='#fff';wx.fill();
+    wx.strokeStyle='#150a2b';wx.lineWidth=3;wx.stroke();
+    wx.save();wx.translate(W/2,W/2);wx.rotate(s+a/2);wx.fillStyle='#2a1100';wx.font='bold '+Math.max(18,Math.min(34,300/n+14))+'px Segoe UI';wx.textAlign='right';
+    wx.fillText(g.length>22?g.slice(0,21)+'…':g,R-24,10);wx.restore();
+  });
+  wx.beginPath();wx.arc(W/2,W/2,46,0,7);wx.fillStyle='#150a2b';wx.fill();wx.lineWidth=6;wx.strokeStyle='#ffd166';wx.stroke();
+}
+$('#spinBtn').onclick=()=>{
+  const n=S.queue.length;if(!n||spinning){if(!n)toast('Çarkta hediye kalmadı.');return}
+  spinning=true;$('#spinBtn').disabled=true;
+  const k=rnd(n),a=2*Math.PI/n,TAU=2*Math.PI;
+  const target=1.5*Math.PI-(k+.5)*a;
+  const delta=(((target-rot)%TAU)+TAU)%TAU+TAU*6;
+  const start=rot,dur=6000,t0=performance.now();let lastSeg=-1;
+  (function frame(now){
+    const t=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-t,4);
+    rot=start+delta*e;drawWheel();
+    const seg=Math.floor((((1.5*Math.PI-rot)%TAU)+TAU)%TAU/a);
+    if(seg!==lastSeg){beep(900,.03,.05);lastSeg=seg}
+    if(t<1)requestAnimationFrame(frame);
+    else{spinning=false;$('#spinBtn').disabled=false;rot=target;drawWheel();startReveal(S.queue[k],k)}
+  })(t0);
+};
+
+/* ---- winners tools ---- */
+$('#undoBtn').onclick=()=>{
+  const w=S.winners.pop();if(!w){return}
+  S.queue.unshift(w.gift);render();
+};
+$('#csvBtn').onclick=()=>{
+  const rows=[['Sıra','No','Ad','Hediye','Saat'],...S.winners.map((w,i)=>[i+1,w.no,w.name,w.gift,w.t])];
+  const txt=rows.map(r=>r.join('\t')).join('\n');
+  navigator.clipboard.writeText(txt).then(()=>toast('Liste kopyalandı, Excel\'e yapıştırabilirsiniz.'),()=>toast('Kopyalanamadı.'));
+};
+
+/* ---- settings ---- */
+$('#peopleTxt').value=S.peopleTxt;$('#countInp').value=S.count;$('#giftsTxt').value=S.giftsTxt;$('#soundChk').checked=S.sound;
+$('#soundChk').onchange=e=>{S.sound=e.target.checked;save()};
+$('#applyBtn').onclick=()=>{
+  if(S.winners.length&&!window._sure){window._sure=1;$('#applyBtn').textContent='Emin misiniz? Tekrar tıklayın';setTimeout(()=>{window._sure=0;$('#applyBtn').textContent='Kaydet ve sıfırla'},4000);return}
+  window._sure=0;$('#applyBtn').textContent='Kaydet ve sıfırla';
+  S.peopleTxt=$('#peopleTxt').value;S.count=Math.max(2,+$('#countInp').value||150);S.giftsTxt=$('#giftsTxt').value;
+  S.winners=[];people=parsePeople();S.queue=parseGifts();render();
+  document.querySelector('[data-t=bingo]').click();
+};
+render();
+</script>
+</body>
+</html>
