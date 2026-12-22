@@ -93,7 +93,7 @@ label{display:block;margin:10px 0 6px;color:var(--mut);font-size:14px}
           <input type="number" id="countInp" min="2" max="2000" value="150">
         </div>
         <div>
-          <label>Hediyeler (her satıra bir hediye; aynıdan çok varsa sonuna “x3” yazın)</label>
+          <label>Hediyeler (sabit liste, bu ekrandan değiştirilemez)</label>
           <textarea id="giftsTxt"></textarea>
           <label><input type="checkbox" id="soundChk" checked> Ses efektleri açık</label>
         </div>
@@ -148,6 +148,11 @@ function parseGifts(){
   });
   return out;
 }
+/* SABİT HEDİYE LİSTESİ: hediyeleri buradan değiştirin (her satıra bir hediye, aynıdan çoksa sonuna x3) */
+const FIXED_GIFTS=`Claude Pro BakırçayCBS Üyeliği
+Staj İmkanı
+Esri Eğitim Sertifikası`;
+if(S.giftsTxt!==FIXED_GIFTS){S.giftsTxt=FIXED_GIFTS;S.queue=null;S.winners=[]}
 let people=parsePeople();
 if(!S.queue) S.queue=parseGifts();
 const save=()=>{try{localStorage.setItem('cekilis',JSON.stringify(S))}catch(e){}};
@@ -294,7 +299,7 @@ $('#csvBtn').onclick=()=>{
 };
 
 /* ---- settings ---- */
-$('#peopleTxt').value=S.peopleTxt;$('#countInp').value=S.count;$('#giftsTxt').value=S.giftsTxt;$('#soundChk').checked=S.sound;
+$('#giftsTxt').readOnly=true;$('#peopleTxt').value=S.peopleTxt;$('#countInp').value=S.count;$('#giftsTxt').value=S.giftsTxt;$('#soundChk').checked=S.sound;
 $('#soundChk').onchange=e=>{S.sound=e.target.checked;save()};
 $('#applyBtn').onclick=()=>{
   if(S.winners.length&&!window._sure){window._sure=1;$('#applyBtn').textContent='Emin misiniz? Tekrar tıklayın';setTimeout(()=>{window._sure=0;$('#applyBtn').textContent='Kaydet ve sıfırla'},4000);return}
