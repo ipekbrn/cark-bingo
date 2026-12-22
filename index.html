@@ -3,21 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mezunlar Buluşuyor – Hediye Çekilişi</title>
+<title>BakırçayCBS Mezunlar Buluşuyor – SÜRPRİZ HEDİYELER</title>
 <meta name="claude:search" content="Canlı etkinlikler için sanal hediye çekiliş sayfası. Bingo topuyla kazanan çeker, dönen çarkla hediye belirler; konfeti ve ses efektleri vardır. Katılımcı ve hediye listesi girilir, kazananlar listelenir. Koyu mor, altın ve pembe renklerde, çekiliş, tombala ve çarkıfelek benzeri görünür.">
-<style>#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#000c;color:#fff;padding:12px 22px;border-radius:12px;z-index:99;display:none}</style>
+<style>#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#000c;color:#fff;padding:12px 22px;border-radius:12px;z-index:99;display:none}body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+repeating-radial-gradient(circle at 78% 18%,transparent 0 38px,#7fe7ff14 39px 40px),
+repeating-radial-gradient(circle at 12% 85%,transparent 0 52px,#b6f06a14 53px 54px),
+linear-gradient(#ffffff08 1px,transparent 1px) 0 0/64px 64px,
+linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/64px 64px}
+h1::after{content:"Coğrafi Bilgi Sistemleri Topluluğu";display:block;font-size:.38em;letter-spacing:3px;text-transform:uppercase;color:#7fe7ff;-webkit-text-fill-color:#7fe7ff;margin-top:2px}</style>
 <style>
-:root{--bg:#150a2b;--card:#241446;--gold:#ffd166;--pink:#ff4d8d;--teal:#2ee6c5;--text:#f5f0ff;--mut:#a99bd0}
+:root{--bg:#06231f;--card:#0c3a34;--gold:#b6f06a;--pink:#1fa3e0;--teal:#7fe7ff;--text:#ecfff8;--mut:#9ccdbf}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
-body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--text);background:radial-gradient(1200px 700px at 20% -10%,#4b2390 0,transparent 60%),radial-gradient(900px 600px at 100% 100%,#8a1f64 0,transparent 55%),var(--bg);min-height:100vh}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--text);background:radial-gradient(1200px 700px at 20% -10%,#0e6b5c 0,transparent 60%),radial-gradient(900px 600px at 100% 100%,#0b4f7a 0,transparent 55%),var(--bg);min-height:100vh}
 header{display:flex;align-items:center;gap:16px;padding:14px 24px;flex-wrap:wrap}
 h1{margin:0;font-size:clamp(22px,3vw,38px);letter-spacing:.5px;background:linear-gradient(90deg,var(--gold),var(--pink));-webkit-background-clip:text;color:transparent;cursor:pointer}
 nav{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 18px;color:var(--text);background:#3a2370;transition:.15s}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:10px 18px;color:var(--text);background:#14524a;transition:.15s}
 button:hover{filter:brightness(1.2);transform:translateY(-1px)}
-nav button.on{background:linear-gradient(90deg,var(--pink),#ff8a4d);font-weight:700}
-.big{font-size:22px;font-weight:800;padding:16px 38px;background:linear-gradient(90deg,var(--gold),#ff9f43);color:#2a1100;border-radius:16px;box-shadow:0 8px 30px #ffb84a55}
+nav button.on{background:linear-gradient(90deg,var(--pink),#2ecc9a);font-weight:700}
+.big{font-size:22px;font-weight:800;padding:16px 38px;background:linear-gradient(90deg,var(--gold),#5fd48a);color:#06231f;border-radius:16px;box-shadow:0 8px 30px #9be56a55}
 .big:disabled{opacity:.4;cursor:not-allowed}
 main{display:grid;grid-template-columns:1fr 340px;gap:20px;padding:0 24px 24px}
 @media(max-width:1000px){main{grid-template-columns:1fr}}
@@ -27,8 +32,8 @@ main{display:grid;grid-template-columns:1fr 340px;gap:20px;padding:0 24px 24px}
 .next{font-size:18px;color:var(--mut);margin:0 0 14px}
 .next b{color:var(--gold);font-size:24px}
 #board{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin-top:22px;text-align:center}
-#board div{padding:8px 0;border-radius:8px;background:#ffffff0d;font-weight:600;font-size:14px;color:#cfc3f3}
-#board div.w{background:linear-gradient(135deg,var(--pink),#ff8a4d);color:#fff;transform:scale(1.08);box-shadow:0 0 12px #ff4d8d99}
+#board div{padding:8px 0;border-radius:8px;background:#ffffff0d;font-weight:600;font-size:14px;color:#bfe8dc}
+#board div.w{background:linear-gradient(135deg,var(--pink),#2ecc9a);color:#fff;transform:scale(1.08);box-shadow:0 0 12px #1fa3e099}
 #wheelWrap{position:relative;width:min(70vh,560px,100%);margin:0 auto 18px;aspect-ratio:1}
 #wheel{width:100%;height:100%}
 #pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-top:44px solid var(--gold);filter:drop-shadow(0 4px 6px #0008);z-index:2}
@@ -41,27 +46,32 @@ aside h3{margin:0 0 10px;color:var(--gold)}
 #wl li small{display:block;color:var(--mut)}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 .row button{padding:8px 12px;font-size:13px}
-textarea,input[type=text],input[type=number]{width:100%;background:#150a2b;color:var(--text);border:1px solid #ffffff22;border-radius:10px;padding:10px;font:inherit}
+textarea,input[type=text],input[type=number]{width:100%;background:#06231f;color:var(--text);border:1px solid #ffffff22;border-radius:10px;padding:10px;font:inherit}
 textarea{height:260px;resize:vertical}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 @media(max-width:800px){.grid2{grid-template-columns:1fr}}
 label{display:block;margin:10px 0 6px;color:var(--mut);font-size:14px}
 /* overlay */
-#ov{position:fixed;inset:0;background:radial-gradient(circle at center,#3b1a7a,#0c0418 75%);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:50;text-align:center;padding:20px}
+#ov{position:fixed;inset:0;background:radial-gradient(circle at center,#0e6b5c,#031412 75%);display:none;flex-direction:column;align-items:center;justify-content:center;z-index:50;text-align:center;padding:20px}
 #ov.on{display:flex}
 #ovGift{font-size:clamp(22px,3.2vw,40px);color:var(--gold);margin-bottom:20px;font-weight:700}
-#ball{width:min(46vh,380px);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:min(22vh,190px);font-weight:900;color:#2a1100;background:radial-gradient(circle at 32% 28%,#fff 0,#ffe69a 25%,#ffb02e 70%,#c76a00 100%);box-shadow:0 0 80px #ffb84a88,inset -12px -16px 30px #0004}
+#ball{width:min(46vh,380px);aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:min(22vh,190px);font-weight:900;color:#06231f;background:radial-gradient(circle at 32% 28%,#fff 0,#e4ffb8 25%,#7fd64a 70%,#2a8a3a 100%);box-shadow:0 0 80px #9be56a88,inset -12px -16px 30px #0004}
 #ball.spin{animation:shake .12s infinite}
 @keyframes shake{0%{transform:translate(0,0)}25%{transform:translate(4px,-3px)}50%{transform:translate(-4px,3px)}75%{transform:translate(3px,4px)}}
 #ovName{font-size:clamp(28px,5vw,68px);font-weight:800;margin:22px 0 6px;min-height:1.2em}
 #ovBtns{display:none;gap:14px;margin-top:20px}
 #ovBtns.on{display:flex}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:60}
-</style>
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+repeating-radial-gradient(circle at 78% 18%,transparent 0 38px,#7fe7ff14 39px 40px),
+repeating-radial-gradient(circle at 12% 85%,transparent 0 52px,#b6f06a14 53px 54px),
+linear-gradient(#ffffff08 1px,transparent 1px) 0 0/64px 64px,
+linear-gradient(90deg,#ffffff08 1px,transparent 1px) 0 0/64px 64px}
+h1::after{content:"Coğrafi Bilgi Sistemleri Topluluğu";display:block;font-size:.38em;letter-spacing:3px;text-transform:uppercase;color:#7fe7ff;-webkit-text-fill-color:#7fe7ff;margin-top:2px}</style>
 </head>
 <body>
 <header>
-  <h1 id="title" title="Başlığı değiştirmek için tıklayın">🎉 Mezunlar Buluşuyor – Hediye Çekilişi</h1>
+  <h1 id="title" title="Başlığı değiştirmek için tıklayın">🌍 BakırçayCBS Mezunlar Buluşuyor – SÜRPRİZ HEDİYELER</h1>
   <nav>
     <button data-t="bingo" class="on">🎱 Bingo</button>
     <button data-t="cark">🎡 Hediye Çarkı</button>
@@ -133,7 +143,7 @@ const rnd=n=>{const a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;let x;do
 const DEF_GIFTS=["Kahve Makinesi","Bluetooth Kulaklık","Kitap Seti","Hediye Çeki 500 TL","Termos Bardak","Powerbank","Yemek Kuponu","Fotoğraf Albümü","Masa Lambası","Sürpriz Paket x3"];
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3000)}
 let stored=null;try{stored=JSON.parse(localStorage.getItem('cekilis')||'null')}catch(e){}
-let S=stored||{title:'🎉 Mezunlar Buluşuyor – Hediye Çekilişi',peopleTxt:'',count:150,giftsTxt:DEF_GIFTS.join('\n'),sound:true,winners:[],queue:null};
+let S=stored||{title:'🌍 BakırçayCBS Mezunlar Buluşuyor – SÜRPRİZ HEDİYELER',peopleTxt:'',count:150,giftsTxt:DEF_GIFTS.join('\n'),sound:true,winners:[],queue:null};
 
 function parsePeople(){
   const lines=S.peopleTxt.split('\n').map(s=>s.trim()).filter(Boolean);
@@ -152,6 +162,8 @@ function parseGifts(){
 const FIXED_GIFTS=`Claude Pro BakırçayCBS Üyeliği
 Staj İmkanı
 Esri Eğitim Sertifikası`;
+S.title=(S.title||'').replace(/– (Işık Turu|Hediye Çekilişi)/,'– SÜRPRİZ HEDİYELER');
+if(S.title&&!/BakırçayCBS/.test(S.title))S.title='🌍 BakırçayCBS '+S.title.replace(/^\S+\s/,'');
 if(S.giftsTxt!==FIXED_GIFTS){S.giftsTxt=FIXED_GIFTS;S.queue=null;S.winners=[]}
 let people=parsePeople();
 if(!S.queue) S.queue=parseGifts();
@@ -172,7 +184,7 @@ function fanfare(){[523,659,784,1047,784,1047].forEach((f,i)=>setTimeout(()=>bee
 const cf=$('#cf'),cx=cf.getContext('2d');let parts=[],raf;
 function confetti(){
   cf.width=innerWidth;cf.height=innerHeight;
-  const cols=['#ffd166','#ff4d8d','#2ee6c5','#8ab4ff','#fff'];
+  const cols=['#b6f06a','#1fa3e0','#7fe7ff','#4aa8ff','#fff'];
   for(let i=0;i<260;i++)parts.push({x:innerWidth/2,y:innerHeight/2.2,vx:(Math.random()-.5)*22,vy:-Math.random()*20-4,s:6+Math.random()*8,c:cols[rnd(cols.length)],r:Math.random()*6,vr:(Math.random()-.5)*.4,l:180+Math.random()*80});
   cancelAnimationFrame(raf);
   (function loop(){
@@ -255,7 +267,7 @@ document.addEventListener('keydown',e=>{
 
 /* ---- wheel ---- */
 const wc=$('#wheel'),wx=wc.getContext('2d');let rot=0,spinning=false;
-const COLS=['#ff4d8d','#ffd166','#2ee6c5','#8ab4ff','#ff8a4d','#b388ff'];
+const COLS=['#1fa3e0','#b6f06a','#7fe7ff','#4aa8ff','#2ecc9a','#56b870'];
 function drawWheel(){
   const n=S.queue.length,W=800,R=W/2-8;wx.clearRect(0,0,W,W);
   if(!n){wx.fillStyle='#fff';wx.font='bold 40px Segoe UI';wx.textAlign='center';wx.fillText('Hediye kalmadı',W/2,W/2);return}
@@ -264,11 +276,24 @@ function drawWheel(){
     const s=rot+i*a;
     wx.beginPath();wx.moveTo(W/2,W/2);wx.arc(W/2,W/2,R,s,s+a);wx.closePath();
     wx.fillStyle=COLS[i%COLS.length];if(n%COLS.length===1&&i===n-1)wx.fillStyle='#fff';wx.fill();
-    wx.strokeStyle='#150a2b';wx.lineWidth=3;wx.stroke();
-    wx.save();wx.translate(W/2,W/2);wx.rotate(s+a/2);wx.fillStyle='#2a1100';wx.font='bold '+Math.max(18,Math.min(34,300/n+14))+'px Segoe UI';wx.textAlign='right';
-    wx.fillText(g.length>22?g.slice(0,21)+'…':g,R-24,10);wx.restore();
+    wx.strokeStyle='#06231f';wx.lineWidth=3;wx.stroke();
+    wx.save();wx.translate(W/2,W/2);wx.rotate(s+a/2);wx.fillStyle='#06231f';wx.textAlign='right';
+    const maxW=R-24-70,cap=Math.min(36,2*(R*.6)*Math.sin(Math.min(a,Math.PI)/2)*.55);
+    const fit=(txt,start)=>{let f=start;do{wx.font='bold '+f+'px Segoe UI';if(wx.measureText(txt).width<=maxW)break;f-=1}while(f>12);return f};
+    let lines=[g],f=fit(g,cap);
+    const words=g.split(' ');
+    if(f<cap*.75&&words.length>1){ // uzun metni iki satıra böl
+      let best=null;
+      for(let k=1;k<words.length;k++){const l1=words.slice(0,k).join(' '),l2=words.slice(k).join(' ');const m=Math.max(l1.length,l2.length);if(!best||m<best.m)best={m,l:[l1,l2]}}
+      const longest=best.l[0].length>=best.l[1].length?best.l[0]:best.l[1];
+      const f2=Math.min(cap*.85,fit(longest,cap*.85));
+      if(f2>f){lines=best.l;f=f2}
+    }
+    wx.font='bold '+f+'px Segoe UI';
+    const lh=f*1.15,y0=f*.35-(lines.length-1)*lh/2;
+    lines.forEach((ln,j)=>wx.fillText(ln,R-24,y0+j*lh));wx.restore();
   });
-  wx.beginPath();wx.arc(W/2,W/2,46,0,7);wx.fillStyle='#150a2b';wx.fill();wx.lineWidth=6;wx.strokeStyle='#ffd166';wx.stroke();
+  wx.beginPath();wx.arc(W/2,W/2,46,0,7);wx.fillStyle='#06231f';wx.fill();wx.lineWidth=6;wx.strokeStyle='#b6f06a';wx.stroke();
 }
 $('#spinBtn').onclick=()=>{
   const n=S.queue.length;if(!n||spinning){if(!n)toast('Çarkta hediye kalmadı.');return}
